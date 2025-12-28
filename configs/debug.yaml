@@ -1,0 +1,16 @@
+# Debug configuration for quick testing
+# Inherits from default.yaml - only specify overrides
+# Use: fc-train --config configs/default.yaml configs/debug.yaml
+
+training:
+  epochs: 2
+  batch_size: 32
+  eval_steps: 25
+  logging_steps: 100
+
+data:
+  max_samples: 1000          # Limit samples for quick iteration
+  incomplete_ratio: 0.0     # Skip incomplete samples for faster testing
+
+tracking:
+  enabled: false            # Disable MLflow for debug runs

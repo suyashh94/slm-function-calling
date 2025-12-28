@@ -1,0 +1,52 @@
+[
+  {
+    "index": 0,
+    "user": "<|im_start|>user\nSet the fan to low speed.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"set_fan_speed\", \"arguments\": \"{'speed': 'low'}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 1,
+    "user": "<|im_start|>user\nLower the temperature, please.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"adjust_temperature\", \"arguments\": \"{'action': 'decrease'}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 2,
+    "user": "<|im_start|>user\nBoost the warmth on the driver and back seats.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"adjust_temperature\", \"arguments\": \"{'action': 'increase', 'area': ['rear-left', 'driver', 'rear-right']}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 3,
+    "user": "<|im_start|>user\nWhat\u2019s the status of the battery?<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"check_battery_health\", \"arguments\": \"{}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 4,
+    "user": "<|im_start|>user\nIncrease the air flow for the front passenger, rear right, driver's seat, and rear left.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"adjust_fan_speed\", \"arguments\": \"{'speed': 'increase', 'area': ['front-passenger', 'rear-right', 'driver', 'rear-left']}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 5,
+    "user": "<|im_start|>user\nReduce the fan power for the front right and the left side in the back.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"adjust_fan_speed\", \"arguments\": \"{'speed': 'decrease', 'area': ['rear-left', 'front-passenger']}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 6,
+    "user": "<|im_start|>user\nMake it 70 degrees on the rear left side, please.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"set_temperature\", \"arguments\": \"{'temperature': 70, 'area': ['rear-left'], 'unit': 'fahrenheit'}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 7,
+    "user": "<|im_start|>user\nAdjust the climate to 37 degrees Celsius for the front right and back left seats.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"set_temperature\", \"arguments\": \"{'temperature': 37, 'area': ['front-passenger', 'rear-left'], 'unit': 'celsius'}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 8,
+    "user": "<|im_start|>user\nPush the seat up.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"adjust_seat\", \"arguments\": \"{'position': 'up'}\"} <|im_end|><|endoftext|>"
+  },
+  {
+    "index": 9,
+    "user": "<|im_start|>user\nSet the fan speed to high.<|im_end|>\n",
+    "assistant": "<|im_start|>assistant\n<functioncall> {\"name\": \"set_fan_speed\", \"arguments\": \"{'speed': 'high'}\"} <|im_end|><|endoftext|>"
+  }
+]

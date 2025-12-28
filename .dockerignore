@@ -1,0 +1,33 @@
+# Git
+.git/
+.gitignore
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+
+# Data and models (usually large)
+data/
+outputs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Experiment tracking
+mlruns/
+wandb/
+*.db
+
+# Misc
+.DS_Store
+*.bak
+*.log

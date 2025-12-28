@@ -1,0 +1,22 @@
+# GPT-2 specific configuration
+# Inherits from default.yaml - only specify overrides
+
+model:
+  base_model: "gpt2"
+
+output:
+  adapter_name: "gpt2-fc-adapter"
+
+# =============================================================================
+# Training Configuration
+# =============================================================================
+training:
+  epochs: 10                            # Number of training epochs
+  batch_size: 32                       # Per-device batch size
+  learning_rate: 2.0e-5                # Learning rate
+  max_seq_length: 1024                 # Maximum sequence length
+  gradient_accumulation_steps: 2       # Gradient accumulation steps
+  lr_scheduler: "constant"             # Learning rate scheduler type
+  save_strategy: "epoch"               # When to save checkpoints
+  eval_steps: 25000                    # Evaluation frequency (steps)
+  logging_steps: 50                    # Logging frequency (steps)

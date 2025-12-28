@@ -1,0 +1,12 @@
+# Core ML
+torch>=2.1.0
+transformers>=4.46.0
+
+# LoRA adapter loading
+peft>=0.13.0
+
+# Gradio UI
+gradio>=4.0.0
+
+# HuggingFace Hub for model download
+huggingface_hub>=0.20.0

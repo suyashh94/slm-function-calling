@@ -1,0 +1,35 @@
+# Overfit test configuration
+# Purpose: Verify training pipeline works by memorizing a tiny dataset
+#
+# Setup:
+#   python scripts/create_overfit_data.py
+#
+# Train:
+#   fc-train --config configs/default.yaml configs/overfit.yaml
+#
+# Verify (should be ~100% if memorized):
+#   fc-eval --adapter-path outputs/phi2-overfit-test --test-file data/overfit/test.npy
+#
+# Or check manually against data/overfit/samples.json:
+#   fc-infer --adapter-path outputs/phi2-overfit-test
+
+training:
+  epochs: 20                  # Many epochs to memorize
+  batch_size: 2               # Small batch for few samples
+  eval_steps: 5
+  logging_steps: 5
+  learning_rate: 0.0001       # Higher LR for faster convergence
+
+data:
+  train_complete: data/overfit/train.npy
+  test_complete: data/overfit/test.npy
+  max_samples: null           # Use all (already limited to 10)
+  test_split: 0.1             # Small split, most for training
+  incomplete_ratio: 0.0
+
+tracking:
+  enabled: false
+
+output:
+  dir: outputs
+  adapter_name: phi2-overfit-test

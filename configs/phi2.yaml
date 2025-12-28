@@ -1,0 +1,8 @@
+# Phi-2 specific configuration
+# Inherits from default.yaml - only specify overrides
+
+model:
+  base_model: "microsoft/phi-2"
+
+output:
+  adapter_name: "phi2-fc-adapter"

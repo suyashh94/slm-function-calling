@@ -1,0 +1,63 @@
+# Default configuration for SLM Function Calling
+# This is the base config - other configs (phi2.yaml, gpt2.yaml, debug.yaml) override these values
+
+# =============================================================================
+# Model Configuration
+# =============================================================================
+model:
+  # Base model to fine-tune (microsoft/phi-2 or gpt2)
+  base_model: "microsoft/phi-2"
+
+  # LoRA (Low-Rank Adaptation) configuration
+  lora:
+    r: 32                    # Rank of LoRA update matrices
+    alpha: 32                # Scaling factor (alpha/r determines actual scaling)
+    dropout: 0.05            # Dropout probability for LoRA layers
+
+# =============================================================================
+# Training Configuration
+# =============================================================================
+training:
+  epochs: 2                            # Number of training epochs
+  batch_size: 32                       # Per-device batch size
+  learning_rate: 2.0e-5                # Learning rate
+  max_seq_length: 1024                 # Maximum sequence length
+  gradient_accumulation_steps: 2       # Gradient accumulation steps
+  lr_scheduler: "constant"             # Learning rate scheduler type
+  save_strategy: "epoch"               # When to save checkpoints
+  eval_steps: 25000                    # Evaluation frequency (steps)
+  logging_steps: 50                    # Logging frequency (steps)
+
+# =============================================================================
+# Data Configuration
+# =============================================================================
+data:
+  # Training data paths
+  train_complete: "data/model_data/fc_data_user_commands-train_complete.npy"
+  train_incomplete: "data/model_data/fc_data_user_commands-train_incomplete.npy"
+
+  # Test data paths
+  test_complete: "data/model_data/fc_data_user_commands-test_complete.npy"
+  test_incomplete: "data/model_data/fc_data_user_commands-test_incomplete.npy"
+
+  # Data mixing settings
+  incomplete_ratio: 0.5    # Ratio of incomplete samples to mix with complete
+  test_split: 0.1          # Train/test split ratio
+
+  # Optional limit for debugging (null = use all data)
+  max_samples: null
+
+# =============================================================================
+# Output Configuration
+# =============================================================================
+output:
+  dir: "outputs"                       # Output directory for checkpoints
+  adapter_name: "phi2-fc-adapter"      # Name for saved adapter
+
+# =============================================================================
+# Experiment Tracking Configuration
+# =============================================================================
+tracking:
+  enabled: true                        # Enable MLflow tracking
+  experiment_name: "slm-function-calling"  # MLflow experiment name
+  run_name: null                       # MLflow run name (null = auto-generated)
