@@ -19,9 +19,6 @@ build/
 *.swo
 *~
 
-# Dev container
-.devcontainer/
-
 # Jupyter
 .ipynb_checkpoints/
 
@@ -64,4 +61,5 @@ spaces/.venv/
 
 # Gradio cache
 .gradio/
+
 spaces/.gradio/
